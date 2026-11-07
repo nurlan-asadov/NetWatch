@@ -42,6 +42,25 @@ length, then inherited inaccessible TEMP). Third run42356813253 passed ALL179
 tests with0failed/0skipped under a genuine standard token, plus build/format/
 locked restore, then failed publish because a fresh cache lacked SCD runtime
 packs. Exact publish-profile locked restore is now explicit, and published
-payload smoke runs under a second genuine standard token before artifact
-upload. Overall CI/artifact success still requires the next actual hosted run.
+payload smoke runs under a second genuine standard token before artifact upload.
+
+## Actual successful GitHub candidate
+
+Run [42357019080](https://github.com/nurlan-asadov/NetWatch/actions/runs/42357019080)
+completed SUCCESS for exact commit bbd2bee607879f815d491030ca05581dad9650c4.
+Read back job128357216936 and logs: build/format/both locked restores passed;
+179passed,0failed,0skipped under genuine standard token; SCDpublish passed;
+published WPF/SQLite smoke passed under a second standard token; artifact upload passed.
+Hosted OS is windows-2025 (Windows Server), not target local elevated Windows11.
+
+Published452files include450payload files plus development warning and SHA256SUMS.
+Actual runtime10.0.14,SQLite3.53.3,WPFpixel000000FF,IsElevatedfalse,
+BundleExtractionUsedfalse. Hosted EXE SHA256:
+`addb9c48276a87311e8d94e6bf0692f68913d8f72b2010d0d85e96d2674517f5`.
+
+Artifact: [NetWatch-unsigned-development-win-x64](https://github.com/nurlan-asadov/NetWatch/actions/runs/42357019080/artifacts/13568465400),
+72456822bytes, GitHub archive digest
+`sha256:1d33c2138ae5ad7e588aed92b54f2698cd6e49fb4ed9ba442c3192c605a090ac`.
+Retention7days; private-repository login is required and this link will expire.
+The archive digest and EXE digest identify different objects, not signatures.
 Development artifacts are unsigned feasibility payloads, not a usable monitor or setup.
