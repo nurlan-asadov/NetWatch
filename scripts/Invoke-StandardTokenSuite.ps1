@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param()
+param([ValidateSet('Suite', 'PublishedLayout')][string]$Mode = 'Suite')
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or -not $IsWindows) {
     throw 'This test entry is exclusively for a disposable hosted Windows runner.'
@@ -20,5 +20,9 @@ $env:TMP = $testTemp
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_CLI_HOME = Join-Path $PWD '.tools/standard-cli-home'
 $env:NUGET_PACKAGES = Join-Path $PWD '.tools/nuget'
+if ($Mode -eq 'PublishedLayout') {
+    & './scripts/Test-InstalledLayout.ps1'
+    exit 0
+}
 & './.dotnet/dotnet.exe' test --solution NetWatch.slnx --configuration Release --no-restore
 exit $LASTEXITCODE

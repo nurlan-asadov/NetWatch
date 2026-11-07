@@ -1,6 +1,6 @@
 # NetWatch local data model — proposed V3 schema
 
-Status: design, no database created. The service owns all DB connections. Domain-bearing tables and their joins are local-only and never provider request models.
+Status: target normalized product design, not a completed service schema. HistoryStore currently implements only observation facts/change cursor/WAL/paging/incremental backup; PendingLookupQueue uses a separate service-private database for versioned consent/jobs/leases/cooldowns/credential generations. Synthetic temporary SQLite integration tests ran, but no production service database/ACL exists. The full schema below remains planned. Both databases must eventually participate in coordinated upgrade backup/restore. Domain-bearing tables and their joins are local-only and never provider request models.
 
 ## Types and invariants
 

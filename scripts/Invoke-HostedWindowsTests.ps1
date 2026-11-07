@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param()
+param([ValidateSet('Suite', 'PublishedLayout')][string]$Mode = 'Suite')
 $ErrorActionPreference = 'Stop'
 
 # Deliberately unavailable on the developer's machine. Account creation belongs
@@ -21,7 +21,7 @@ $password = ConvertTo-SecureString $passwordText -AsPlainText -Force
 $passwordText = $null
 $createdSid = $null
 $child = $null
-$outputDirectory = Join-Path $repo 'artifacts/hosted-test-console'
+$outputDirectory = Join-Path $repo ('artifacts/hosted-test-console/' + $Mode)
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 try {
     $account = New-LocalUser -Name $name -Password $password -AccountNeverExpires -PasswordNeverExpires -UserMayNotChangePassword -Description 'Disposable NetWatch hosted synthetic tests'
@@ -34,7 +34,7 @@ try {
     # CreateProcessWithLogonW limits the command line to1024characters.
     # Keep the command short; never put a credential on the command line.
     $testScript = Join-Path $PSScriptRoot 'Invoke-StandardTokenSuite.ps1'
-    $arguments = '-NoLogo -NoProfile -NonInteractive -File "' + $testScript + '"'
+    $arguments = '-NoLogo -NoProfile -NonInteractive -File "' + $testScript + '" -Mode ' + $Mode
     $pwsh = Join-Path $PSHOME 'pwsh.exe'
     if (($pwsh.Length + $arguments.Length + 4) -ge 1024) { throw 'Hosted checkout path exceeds the native logon command-line limit.' }
     $child = Start-Process -FilePath $pwsh -ArgumentList $arguments -Credential $credential -LoadUserProfile -WorkingDirectory $repo -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $outputDirectory 'stdout.txt') -RedirectStandardError (Join-Path $outputDirectory 'stderr.txt')

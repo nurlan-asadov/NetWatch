@@ -1,6 +1,6 @@
 # NetWatch Named Pipe protocol — design v1
 
-Status: proposed contracts and limits. No pipe server exists yet.
+Status: target contracts and limits. Implemented foundations are bounded frame reads, strict envelope validation, local-only pipe factory and actual impersonated-token authorization. No running request dispatcher, subscription server or trusted SCM-backed client verification exists yet; most contracts below remain planned. Component results are in DELIVERY_PROGRESS.md.
 
 ## Transport and peer identity
 

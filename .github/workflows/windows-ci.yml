@@ -44,6 +44,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run full synthetic suite with a real standard token
         run: ./scripts/Invoke-HostedWindowsTests.ps1
+      - name: Restore exact self-contained publish inputs in locked mode
+        run: |
+          ./.dotnet/dotnet.exe restore src/NetWatch.App/NetWatch.App.csproj --locked-mode -p:PublishProfile=InstalledLayoutFeasibility
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Publish unsigned development feasibility payload
         run: |
           ./.dotnet/dotnet.exe publish src/NetWatch.App/NetWatch.App.csproj --configuration Release -p:PublishProfile=InstalledLayoutFeasibility --no-restore
@@ -56,6 +60,8 @@ jobs:
             '{0}  {1}' -f (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $relative
           }
           $checksums | Set-Content -LiteralPath (Join-Path $payload 'SHA256SUMS.txt') -Encoding utf8NoBOM
+      - name: Exercise published WPF and SQLite payload without elevation
+        run: ./scripts/Invoke-HostedWindowsTests.ps1 -Mode PublishedLayout
       - name: Upload only unsigned payload and hashes, never captures or test databases
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
