@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([ValidateSet('Suite', 'PublishedLayout')][string]$Mode = 'Suite')
+param([ValidateSet('Suite', 'PublishedLayout', 'NativeBootstrap')][string]$Mode = 'Suite')
 $ErrorActionPreference = 'Stop'
 
 # Deliberately unavailable on the developer's machine. Account creation belongs

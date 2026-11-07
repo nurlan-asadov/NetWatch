@@ -62,6 +62,20 @@ jobs:
           $checksums | Set-Content -LiteralPath (Join-Path $payload 'SHA256SUMS.txt') -Encoding utf8NoBOM
       - name: Exercise published WPF and SQLite payload without elevation
         run: ./scripts/Invoke-HostedWindowsTests.ps1 -Mode PublishedLayout
+      - name: Build native-first stock-runtime bootstrap
+        run: |
+          ./scripts/Build-NativeHost.ps1
+          Copy-Item -LiteralPath 'artifacts/native-host/NetWatch.exe' -Destination 'artifacts/publish/installed-layout-feasibility/NetWatch.exe' -Force
+      - name: Verify native bootstrap with hostile synthetic loader environment
+        run: ./scripts/Invoke-HostedWindowsTests.ps1 -Mode NativeBootstrap
+      - name: Hash final native-entry payload
+        run: |
+          $payload = Join-Path $PWD 'artifacts/publish/installed-layout-feasibility'
+          $files = Get-ChildItem -LiteralPath $payload -File -Recurse | Where-Object Name -ne 'SHA256SUMS.txt' | Sort-Object FullName
+          $checksums = foreach ($file in $files) {
+            '{0}  {1}' -f (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), [IO.Path]::GetRelativePath($payload, $file.FullName).Replace('\','/')
+          }
+          $checksums | Set-Content -LiteralPath (Join-Path $payload 'SHA256SUMS.txt') -Encoding utf8NoBOM
       - name: Upload only unsigned payload and hashes, never captures or test databases
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
