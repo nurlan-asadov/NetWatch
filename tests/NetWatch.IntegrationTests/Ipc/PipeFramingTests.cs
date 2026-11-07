@@ -9,6 +9,20 @@ namespace NetWatch.IntegrationTests.Ipc;
 
 public sealed class PipeFramingTests
 {
+    [Fact]
+    public async Task OversizedLazyPayload_StopsEnumerationBeforeMaterializingUnboundedFrame()
+    {
+        var visited = 0;
+        IEnumerable<int> Values()
+        {
+            for (var index = 0; index < PipeFraming.MaximumPayloadBytes; index++) { visited++; yield return 123456789; }
+        }
+        using var output = new MemoryStream();
+        await Assert.ThrowsAsync<InvalidDataException>(async () => await PipeFraming.WriteAsync(output, Values(), TestContext.Current.CancellationToken));
+        Assert.InRange(visited, 1, PipeFraming.MaximumPayloadBytes / 5);
+        Assert.Equal(0, output.Length);
+    }
+
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     [Fact]
