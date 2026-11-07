@@ -2,7 +2,7 @@
 
 Latest packaging authority: approved route B in DEPLOYMENT_LAYOUT.md supersedes the strict single-installed-file clauses only. Native setup and trusted installed startup remain unverified; standard-token layout evidence is in verification/phase-1/INSTALLED_LAYOUT_RESULTS.md.
 
-Status: architecture and Phase 1 work package approved by the user with "davam et" on 2026-11-07. Phase 1 is in progress; protected native startup remains an unresolved feasibility gate. Phase 2 is not approved. Product requirements are fixed by MASTER_PROMPT_V3.md; see SPEC_PROVENANCE.md and verification/phase-1/RESULTS.md.
+Status: architecture and Phase 1 initially approved with "davam et" on 2026-11-07; the subsequent explicit full-delivery request authorizes the already presented remaining implementation phases. Safe components may be implemented without repeated continuation questions. Protected native startup and actual elevated acceptance remain unresolved gates and are not waived. Product requirements are fixed by MASTER_PROMPT_V3.md; see DECISIONS.md, DELIVERY_PROGRESS.md and phase evidence. Most contracts below describe the target architecture, not completed product behavior.
 
 ## Intent and chosen approach
 

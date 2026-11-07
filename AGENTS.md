@@ -2,6 +2,8 @@
 
 ## Project state and authority
 
+- Latest authorization (2026-11-07): user explicitly requested completing all remaining project work, then resolving the existing same-name GitHub repo and Actions builds. This authorizes implementation across the already presented phases and later scoped repository/CI work without repeated continuation questions. Preserve phase-by-phase evidence, security/privacy requirements and release acceptance; do not interpret implementation authorization as passing an unrun gate. Pure/library and non-elevated work may proceed while privileged startup remains disabled. Do not overwrite existing remote work or publish a signed/public release without its actual prerequisites. Repository identity/access must first be resolved.
+
 - The user approved the submitted architecture and Phase 1 execution with "davam et" on 2026-11-07. Implement Phase 1 in this workspace; do not advance to Phase 2 without its gate approval.
 - The subsequent "davam et hamsin" approved the Phase 1 native-startup investigation. The user then delegated the A/B packaging choice with "hansi daha uygundursa onunla"; recommended route B is selected: one native setup EXE installs stock self-contained .NET files. See `docs/DEPLOYMENT_LAYOUT.md`. No custom runtime fork or bypass of real elevated acceptance tests is approved.
 - Before application coding, present architecture, contracts/schema, risks, implementation sequence and tests; wait for approval. V3 sections 0, 25 and 27 also require approval between phases. Setup and a generic request to begin do not approve an unseen implementation plan.

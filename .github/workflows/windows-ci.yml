@@ -1,0 +1,66 @@
+name: Windows development validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-publish:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      NUGET_PACKAGES: ${{ github.workspace }}\.tools\nuget
+    steps:
+      - name: Check out exact candidate without retaining credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install SHA512-verified pinned local SDK
+        run: ./scripts/Install-DotNet.ps1
+      - name: Locked restore with dependency vulnerability checks
+        run: |
+          ./.dotnet/dotnet.exe restore NetWatch.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build with warnings as errors
+        run: |
+          ./.dotnet/dotnet.exe build NetWatch.slnx --configuration Release --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify whitespace formatting
+        run: |
+          ./.dotnet/dotnet.exe format whitespace NetWatch.slnx --no-restore --verify-no-changes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run full synthetic suite with a real standard token
+        run: ./scripts/Invoke-HostedWindowsTests.ps1
+      - name: Publish unsigned development feasibility payload
+        run: |
+          ./.dotnet/dotnet.exe publish src/NetWatch.App/NetWatch.App.csproj --configuration Release -p:PublishProfile=InstalledLayoutFeasibility --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $payload = Join-Path $PWD 'artifacts/publish/installed-layout-feasibility'
+          Copy-Item -LiteralPath 'docs/DEVELOPMENT_ARTIFACT.md' -Destination (Join-Path $payload 'DEVELOPMENT_ARTIFACT.md')
+          $files = Get-ChildItem -LiteralPath $payload -File -Recurse | Sort-Object FullName
+          $checksums = foreach ($file in $files) {
+            $relative = [IO.Path]::GetRelativePath($payload, $file.FullName).Replace('\','/')
+            '{0}  {1}' -f (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $relative
+          }
+          $checksums | Set-Content -LiteralPath (Join-Path $payload 'SHA256SUMS.txt') -Encoding utf8NoBOM
+      - name: Upload only unsigned payload and hashes, never captures or test databases
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: NetWatch-unsigned-development-win-x64
+          path: artifacts/publish/installed-layout-feasibility/
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: false

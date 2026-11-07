@@ -6,7 +6,7 @@ Updated 2026-11-07 (Asia/Baku). Established requirements come from the supplied 
 
 The complete 1,425-line V3 in MASTER_PROMPT_V3.md is authoritative; provenance/hash are in SPEC_PROVENANCE.md. The earlier provisional consolidation is superseded; old V2 recovery is no longer a prerequisite.
 
-V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence and tests before coding, and approval before each subsequent phase. **Current state: architecture and Phase 1 approved; foundation/probes implemented; protected native startup gate unresolved. Phase 2 not approved.** Formal final security audit belongs to Phase 7 before public release.
+V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence and tests before coding, and phase approval. **Latest state: the explicit full-delivery request authorizes implementation across the already presented phases; component foundations/probes are implemented, not a usable application. Protected native startup and actual elevated acceptance remain unresolved.** Formal final security audit belongs to Phase 7 before public release.
 
 ## Established requirements
 
@@ -56,11 +56,13 @@ V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence
 | Exact SDK/dependency versions, license/security state, provider contracts | Verify and pin during the approved relevant phase |
 | SDK availability | Local SDK 10.0.403 installed and verified; no system SDK change |
 | Elevated tests | Current process is not elevated; arrange controlled real Windows test execution and report missing evidence |
-| GitHub remote | Plugin works; no accessible NetWatch search match; select exact destination before any push |
+| GitHub remote | User selected nurlan-asadov/NetWatch; normal Git/API credentials verify private empty writable repo; connector app lacks scope. Recheck refs before initial push. |
 | Signing certificate | Protected release infrastructure/user selection before public release |
 | Final performance budgets/quotas/TTLs/retention | Measured baselines and current provider contracts |
 
 ## Approval record
+
+Latest full-delivery authorization, 2026-11-07: user asked "qalan ne varsa proyekti tamamla sonra github meselesin hell et" and specified an existing same-name repository and build Actions. Proceed through the already presented remaining implementation phases without asking to continue each task. Keep per-phase verification records; unverified native/elevated behavior remains blocked from product use and release. No unrelated repository changes, forced overwrite, invented integration pass, or waiver of DNS privacy/signing/security acceptance is authorized. GitHub connector currently lists only sentinel and Cybersecurity-Notes; request the exact existing NetWatch URL/access while continuing local work. No new repository will be created by assumption.
 
 Latest, 2026-11-07: the user delegated the choice with "hansi daha uygundursa onunla". Builder selects recommended **B**: one native setup download, stock self-contained .NET folder payload installed under protected Program Files. Strict one-installed-file packaging is superseded; C#/.NET 10/WPF, existing installed entry/roles, all DNS privacy and privileged-loading rules remain. Amendment: DEPLOYMENT_LAYOUT.md. Proceed with bounded Phase 1 folder-publish characterization; no Phase 2, service installation, firewall mutation, system tooling or public publication is implied. Native installer technology and pre-managed environment policy still need evidence. Historical approval entries below describe the state at their time, not the latest packaging choice.
 
