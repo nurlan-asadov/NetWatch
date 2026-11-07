@@ -1,6 +1,8 @@
 # Protected native startup — proposed Phase 1 extension
 
-Status: proposal for user approval, not implemented. This remains Phase 1; it is not a request to advance to Phase 2.
+Status: bounded investigation approved by the user's "davam et hamsin" on 2026-11-07; bootstrap not implemented. Investigation results and the newly identified architecture choice are in NATIVE_STARTUP_FINDINGS.md. This remains Phase 1, not advancement to Phase 2.
+
+Subsequently superseded for implementation by approved route B in `../../DEPLOYMENT_LAYOUT.md`: one native setup download and a protected stock self-contained installed payload. The same-single-file-host proposal below is historical; its security objectives still apply to the setup and installed launch boundary.
 
 ## Evidence and current limit
 
@@ -42,4 +44,4 @@ The choice adds a small native build/maintenance surface. Native Windows compile
 - Single-file self-contained WPF/SQLite behavior survives the protected route; final production signature/hash verified in the later release phase.
 - No false claim that 32 foundation tests prove service/ETW/privileged integration.
 
-Approval requested: extend the current Phase 1 with this native-startup feasibility work and its tests. If it cannot satisfy these checks safely, stop Phase 1 with the evidence and options.
+Approval received: extend the current Phase 1 with this native-startup feasibility work and its tests. If it cannot satisfy these checks safely, stop Phase 1 with the evidence and options. Approval is not evidence that the acceptance checks passed.

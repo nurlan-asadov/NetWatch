@@ -2,6 +2,8 @@
 
 Recorded 2026-11-07 (Asia/Baku).
 
+Later approved amendment: the user delegated the recommended A/B packaging choice; route B is selected in DEPLOYMENT_LAYOUT.md and DECISIONS.md. One native setup download may install multiple protected stock self-contained .NET files. The original master below remains unmodified; all non-packaging requirements and phase gates remain. Historical environment/setup statements in this provenance file are not the current build status; consult verification/phase-1 results.
+
 The user supplied **NETWATCH — MASTER DEVELOPMENT PROMPT V3** and asked to begin the project. The complete attachment has 1,425 lines. Its source was:
 
 `C:/Users/asadov/.codex/attachments/a384f514-0e71-4be5-a5b8-d3afa14dd887/Pasted text.txt`

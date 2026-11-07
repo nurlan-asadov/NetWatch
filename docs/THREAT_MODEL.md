@@ -2,6 +2,8 @@
 
 This is an initial design record, not a completed security audit. The complete supplied V3 is now authoritative; review this draft with ARCHITECTURE.md, DATA_MODEL.md, IPC_PROTOCOL.md and future implementation evidence.
 
+Approved packaging amendment: DEPLOYMENT_LAYOUT.md selects one native setup EXE plus a protected stock self-contained folder payload. Existing extraction controls now cover native setup staging; installed startup must additionally reject unsafe runtime hooks/profilers/probing and protect every payload/parent path before privileged loading. Protecting only NetWatch.exe is insufficient. Upgrade/rollback must preserve the complete compatible directory and consistent DB pair. Standard-token folder loading is evidence of layout behavior only, not ACL or elevated trust.
+
 ## Assets and trust boundaries
 
 Protect observed DNS/domain history, connection/process history, provider keys, private queue/cache data, privileged service commands, firewall rules, installed/extracted binaries and backup integrity. Boundaries include OS event payloads into capture, client processes into the service pipe, storage and native-loading paths, remote provider responses, installers/upgrades, and CI/release credentials.

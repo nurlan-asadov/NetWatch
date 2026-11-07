@@ -1,6 +1,6 @@
 # NetWatch repository development plan — Phase 1 approved
 
-Goal: implement the complete supplied V3 through its eight phase gates. The user approved the architecture and this Phase 1 work package with "davam et" on 2026-11-07. Phase 1 foundation/probes are underway; protected native startup requires the bounded extension proposal in verification/phase-1/NATIVE_BOOTSTRAP_PROPOSAL.md. Phase 2 remains unapproved.
+Goal: implement the complete supplied V3 plus approved amendments through its eight phase gates. Phase 1 is approved and underway. User-delegated packaging choice selects route B in DEPLOYMENT_LAYOUT.md: one native setup download, protected stock self-contained folder payload. The bounded continuation is verification/phase-1/INSTALLED_LAYOUT_PLAN.md. Phase 2 remains unapproved.
 
 Spec: MASTER_PROMPT_V3.md. Architecture: ARCHITECTURE.md. Contracts: DATA_MODEL.md and IPC_PROTOCOL.md. Each phase requires explicit user approval to begin and must report actual build/tests/counts, measurements where applicable, limitations and issues at its end.
 
@@ -15,7 +15,7 @@ Spec: MASTER_PROMPT_V3.md. Architecture: ARCHITECTURE.md. Contracts: DATA_MODEL.
 | 5 — Premium Desktop UI | Exact approved Overview, tray and dedicated screens | Real WPF bindings, 100/150/200% DPI, keyboard/focus and response measurements |
 | 6 — Security Features and Reporting | Alerts, manual COM firewall management, history controls, CSV/JSON/PDF | Actual rules/undo/GPO cases, notification dedup, genuine/redacted/formula-safe reports |
 | 7 — Reliability and Security Validation | Recovery/performance/permission/privacy suite and final audit | Relevant real Windows evidence, 24-hour+ soak where practical, resolved/accepted findings |
-| 8 — Release Engineering | Complete Windows CI, protected single-file publish/signing, manual upgrade/rollback, repair/uninstall | Fresh-machine and failed-upgrade/rollback evidence, signature/hash, final acceptance mapping |
+| 8 — Release Engineering | Complete Windows CI, native setup/stock self-contained payload/signing, manual upgrade/rollback, repair/uninstall | Fresh-machine and failed-upgrade/complete-payload rollback evidence, signature/hash, final acceptance mapping |
 
 A minimal CI/build/publish smoke path is proposed in Phase 1 for feasibility; Phase 8 completes release/signing workflows. This staging does not remove the V3 release phase. Upgrade recovery and privileged deployment boundaries are designed now and proven before release, even though full lifecycle commands arrive in Phase 8.
 
@@ -27,19 +27,19 @@ Planned files: NetWatch.slnx; global.json; Directory.Build.props; Directory.Pack
 
 Install a project/user-local .NET 10 SDK and pin the verified compatible servicing version; do not alter the system runtime or migrate to .NET 11. Pin CommunityToolkit.Mvvm, hosting/WindowsServices, TraceEvent, SQLite provider/native bundle, Serilog, System.Text.Json support where needed, Windows interop tooling and xUnit dependencies only after current official compatibility/license/security checks. The exact dependency versions and PDF/UI-test library are selections to record with evidence, not numbers to invent in this design.
 
-NetWatch.App is the only distributed executable. NetWatch.Service is a library referenced by the host. Separate role dispatch from WPF initialization. Test the dispatch parser and conflicting/unknown flags without installing a service.
+NetWatch.App is the installed application entry. NetWatch.Service is a library referenced by the host. Route B allows managed/native companion files behind one native setup download. Separate role dispatch from WPF initialization. Test the dispatch parser and conflicting/unknown flags without installing a service.
 
 Use xUnit as required. Establish and record the selected runner/test platform before writing runnable CI/test commands. Proposed initial baseline is an SDK-style xUnit project using the compatible VSTest adapter unless current package evidence warrants a documented change. Passing builds must not hide missing/discovered-zero test projects.
 
-### P1.2 — Native extraction feasibility FIRST
+### P1.2 — Trusted native startup/installed-layout feasibility FIRST
 
 Planned files: deployment-role design/probe under src/NetWatch.App/Hosting and src/NetWatch.Infrastructure/Deployment; isolated fixtures/cases under IntegrationTests/Deployment and SecurityTests/Deployment; evidence under docs/verification/phase-1.
 
-Produce an actual self-contained single-file WPF/service artifact and inspect when/where all native libraries load. Exercise service, first UAC elevation, install/repair/upgrade helper and non-elevated UI/tray, with deliberately hostile extraction/TEMP environment and pre-created directory/reparse cases. No setting performed after Main counts as pre-managed protection.
+The original single-file characterization established the extraction gate. Continue under approved route B: produce the stock self-contained folder payload, inspect app-local native loading with synthetic inherited extraction/runtime roots, then prove native setup staging and trusted installed startup. Exercise service, first UAC elevation, install/repair/upgrade helper and non-elevated UI/tray, including runtime hooks/profilers, probing overrides and pre-created/reparse cases. No setting performed after Main counts as pre-managed protection.
 
-Acceptance: privileged code never loads native dependencies from a path writable by the installing user's standard token or other unauthorized principals; normal UI uses its own separate context; no second required distribution EXE or installed runtime. Retain ACL/path evidence with synthetic test data.
+Acceptance: privileged code never loads native dependencies from a path writable by the installing user's standard token or other unauthorized principals; normal UI uses its own separate context; one setup download and no installed runtime prerequisite. Complete installed payload protection replaces the strict single-installed-file requirement. Retain ACL/path evidence with synthetic test data.
 
-If the standard host/controlled launch mechanism cannot meet every privileged entry case, stop the phase with results and a concrete alternative bootstrap proposal. Do not continue broad implementation on a known unsafe packaging assumption. No promising output filename substitutes for this test.
+No custom runtime fork is selected. If native setup/trusted launch cannot meet every privileged entry case, stop with evidence and a concrete alternative. Do not continue broad implementation on a known unsafe loading assumption. A folder-publish pass does not close the full privileged gate.
 
 ### P1.3 — Target ETW/DNS and snapshot observations
 
@@ -63,7 +63,7 @@ Exercise startup/stop/restart, malformed/oversized frames and failing impersonat
 
 Planned files: Infrastructure/History feasibility adapter; unit/integration queue and backup cases. Do not implement the complete schema or intelligence UI prematurely.
 
-Prove the chosen SQLite/native library works inside the protected single-file/service architecture, WAL write/read concurrency, a consistent backup, bounded channel overflow/gap signaling, graceful cancellation and durable snapshot/cursor recovery mechanics. Build a small synthetic test database in the test directory, never populate production with mocks.
+Prove the chosen SQLite/native library works inside the protected installed-payload/service architecture, WAL write/read concurrency, a consistent backup, bounded channel overflow/gap signaling, graceful cancellation and durable snapshot/cursor recovery mechanics. Build a small synthetic test database in the test directory, never populate production with mocks.
 
 Acceptance: test-defined finite bounds, no callback database/network waits, no UI dependency for capture, no native extraction regression. Record measured baseline observations without treating them as final performance budgets.
 
@@ -77,7 +77,7 @@ Record exact executed commands/environment, test discovery/counts/failures, arti
 
 ## Git and remote workflow
 
-Current workspace has documentation/skills and no .git metadata. After Phase 1 approval, initialize/reuse the intended local repository without overwriting existing user changes. The GitHub plugin is connected, but its NetWatch search returned no accessible match. Ask for/select an exact remote before the first push; do not guess an account/repository or publish public source.
+The local Git repository is initialized on phase-1/feasibility. Preserve existing user changes. The GitHub plugin is connected, but its NetWatch search returned no accessible match. Ask for/select an exact remote before the first push; do not guess an account/repository or publish public source.
 
 A missing remote does not block local design or approved local implementation. No repository creation, push, issue/PR message, Actions dispatch or release is authorized by the plugin's mere availability. Later PRs use the GitHub plugin and are attached to this chat after creation.
 

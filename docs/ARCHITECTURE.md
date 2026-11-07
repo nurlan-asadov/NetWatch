@@ -1,12 +1,14 @@
 # NetWatch architecture — approved V3 design, Phase 1 in progress
 
+Latest packaging authority: approved route B in DEPLOYMENT_LAYOUT.md supersedes the strict single-installed-file clauses only. Native setup and trusted installed startup remain unverified; standard-token layout evidence is in verification/phase-1/INSTALLED_LAYOUT_RESULTS.md.
+
 Status: architecture and Phase 1 work package approved by the user with "davam et" on 2026-11-07. Phase 1 is in progress; protected native startup remains an unresolved feasibility gate. Phase 2 is not approved. Product requirements are fixed by MASTER_PROMPT_V3.md; see SPEC_PROVENANCE.md and verification/phase-1/RESULTS.md.
 
 ## Intent and chosen approach
 
 Build a continuous Windows 11 x64 network intelligence application with accurate, provenance-aware observations, strict local DNS privacy, independently running capture and a restrained WPF UI. Correctness, security and reliability take priority over secondary analysis and appearance.
 
-Use a modular service architecture inside one self-contained win-x64 executable. A non-elevated WPF/tray process communicates with the service through authorized local Named Pipes. This follows the user's selected stack and operating model. A UI-only collector cannot meet independent background operation; shipping separate service/UI executables would change the required distribution. Neither is proposed.
+Use a modular service architecture with one installed win-x64 NetWatch.exe entry and stock self-contained managed/native companion files. A non-elevated WPF/tray process communicates with the service through authorized local Named Pipes. The approved route-B amendment in DEPLOYMENT_LAYOUT.md replaces strict single-installed-file packaging with one native setup download. Service remains a referenced assembly; a UI-only collector cannot meet independent background operation.
 
 No packet capture/decryption, custom drivers, developer telemetry, cloud backend, local HTTP listener, automatic blocking or automatic software updater. Only explicitly identified tests may use synthetic data; production pages display actual observations or honest empty/unavailable states.
 
@@ -14,8 +16,8 @@ No packet capture/decryption, custom drivers, developer telemetry, cloud backend
 
 | Module / planned project | Responsibility | Boundary |
 | --- | --- | --- |
-| NetWatch.App | Main entry point, role dispatch, WPF MVVM, tray/notifications, search, local exports | Sole published executable; no direct database or stored-key reads |
-| NetWatch.Service | Host/workers, lifecycle, service composition and health | Referenced assembly, not a second distributed executable |
+| NetWatch.App | Main entry point, role dispatch, WPF MVVM, tray/notifications, search, local exports | Installed application entry with protected companion files; no direct database or stored-key reads |
+| NetWatch.Service | Host/workers, lifecycle, service composition and health | Referenced assembly in protected payload, not a separate service executable |
 | NetWatch.Core | ProcessKey, observations, correlation, public-IP policy, risk/ownership semantics | No UI, transport credentials or OS privilege assumptions |
 | NetWatch.Contracts | Versioned pipe requests/results and local display DTOs | Not reused as provider HTTP payloads |
 | NetWatch.Infrastructure | ETW/native adapters, SQLite, pipe security, provider HTTP, DPAPI, trust and firewall adapters | Narrow capability interfaces; no generic remote execution |
@@ -117,13 +119,13 @@ Propose a dedicated service SID and evaluate virtual-account/minimum-rights oper
 
 Startup order: validate installed paths/config/authorization; open/migrate DB with backup; initialize pipe status and bounded workers; start ETW/snapshots; mark capture healthy only after real success. Use bounded SCM failure recovery plus component restart backoff and circuit breakers. Shutdown cancels capture, stops only owned ETW sessions, drains bounded work with a deadline, commits state, disconnects subscribers and exits without deleting evidence.
 
-Publish one self-contained win-x64 NetWatch.exe, no WPF trimming. Native dependencies may extract at runtime; protected storage can contain runtime files without changing the single-artifact distribution requirement. Managed service assembly is bundled into the one App executable. No installed .NET/Python/Node/Docker/Npcap/Sysmon requirement.
+Publish a stock self-contained win-x64 folder payload (`PublishSingleFile=false`), no WPF trimming. Distribute one native setup EXE that stages and installs the complete protected payload. Service remains a referenced loose assembly. No installed .NET/Python/Node/Docker/Npcap/Sysmon requirement. The old single-file profile remains a non-deployable historical feasibility comparison, not the production route.
 
 **Critical Phase 1 gate:** .NET extraction occurs before managed entry, and its base can depend on process environment. Setting a directory inside Main is too late. [Microsoft single-file deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview) documents this order and the need to protect extraction directories. A pre-managed mechanism must cover service start, first elevation, admin commands, upgrade helper and normal UI, including hostile inherited extraction variables.
 
-First evaluate standard apphost with a protected launch environment established before the privileged host starts. Do not treat an installer-created directory or untested SCM environment setting as proof. If every privileged entry cannot be protected before extraction with the standard host, stop at Phase 1 and present a measured native-bootstrap/packaging proposal for approval; do not silently ship default-temp privileged extraction or two EXEs. This unresolved implementation route is explicit and bounded by the feasibility phase.
+Route B was selected after the single-file native-host investigation. Installed payloads must not perform automatic bundle extraction. Native setup, installed-path integrity and runtime environment/probing controls must cover direct elevation and all service/helper entries. Do not treat an installer-created directory or an unused extraction variable as proof that startup hooks/profilers are safe. No custom runtime fork is selected. See DEPLOYMENT_LAYOUT.md for the scoped standard-token probe and remaining gate.
 
-Manual upgrades stage/validate the candidate, capture a consistent backup, quiesce/stop UI/service handles, execute a protected one-shot helper role using the same artifact, swap binaries, migrate, restart and verify capture health. Record a crash-safe upgrade journal and time-bounded automatic rollback attempt to a compatible binary/schema snapshot. The exact helper invocation is internal and not a public arbitrary-execution command. Failed rollback preserves data and reports manual recovery; it is never called success.
+Manual upgrades stage/validate the complete candidate payload, capture a consistent DB backup, quiesce/stop UI/service handles, execute a protected one-shot native setup/helper path, replace the complete application directory, migrate, restart and verify capture health. Record a crash-safe upgrade journal and time-bounded automatic rollback attempt to a compatible whole-directory/schema snapshot. The exact helper invocation is internal and not a public arbitrary-execution command. Failed rollback preserves data and reports manual recovery; it is never called success.
 
 ## UI contract
 
@@ -139,6 +141,6 @@ Dedicated Live Connections, DNS Activity, Threat Intelligence, Process Investiga
 
 No per-packet/HTTP request/TLS plaintext visibility. DoH/DoT and cache may hide domains; timestamp alone never means confirmed attribution. PID/metadata may be inaccessible. NAT/VM/WSL2 and per-adapter attribution can be incomplete. Bytes/direction/termination may be unknown. Provider terms, quotas and range freshness change. Signing does not guarantee no SmartScreen warning.
 
-Phase 1 must resolve protected pre-managed extraction, target service privileges, actual ETW/DNS schemas and pipe identity behavior. Missing SDK blocks local compilation until installed in the approved phase; current non-elevation blocks real privileged testing. No GitHub remote is selected. These are disclosed conditions, not reasons to label a feature verified.
+Phase 1 must resolve route-B trusted installation and pre-managed loading/environment, target service privileges, actual ETW/DNS schemas and pipe identity behavior. Local SDK 10.0.403 is installed; current non-elevation blocks real privileged testing. No GitHub remote is selected. These are disclosed conditions, not reasons to label a feature verified.
 
 Review DEVELOPMENT_PLAN.md, DATA_MODEL.md, IPC_PROTOCOL.md, THREAT_MODEL.md and TEST_MATRIX.md alongside this design. No phase proceeds without the user approval required by V3.

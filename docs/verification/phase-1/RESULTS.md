@@ -1,5 +1,7 @@
 # Phase 1 results — partial, feasibility gate open
 
+Latest continuation: user-delegated packaging choice selected route B (one native setup download, stock self-contained folder payload). See ../../DEPLOYMENT_LAYOUT.md and INSTALLED_LAYOUT_RESULTS.md for the new profile/script and actual standard-token loading result. The single-file artifact/proposal below remain historical evidence, not the chosen release layout. Phase 1's trusted installation/pre-managed startup gate remains open.
+
 Date: 2026-11-07 (Asia/Baku). User approved architecture/Phase 1 with "davam et". This report does not approve Phase 2 or certify a usable application.
 
 ## Environment and reproducibility

@@ -1,6 +1,6 @@
 # NetWatch planned test matrix
 
-Status: planned; no application implementation or integration test has run. Unit checks and simulated events cannot establish Windows integration. Use synthetic data in CI and remote reviews.
+Status: foundation and standard-token smoke tests have run; detailed actual results are in verification/phase-1/RESULTS.md and INSTALLED_LAYOUT_RESULTS.md. Most rows below remain planned. Unit checks and simulated events cannot establish privileged Windows integration. Use synthetic data in CI and remote reviews. Packaging uses the approved route-B amendment in DEPLOYMENT_LAYOUT.md.
 
 | Area | Planned scenarios | Environment/evidence |
 | --- | --- | --- |
@@ -16,28 +16,28 @@ Status: planned; no application implementation or integration test has run. Unit
 | Firewall | Manual confirmation/request, IPv4/IPv6 scope, failure, idempotency, undo, foreign-rule preservation | Disposable elevated Windows 11 environment with recovery available |
 | WPF | Exactly three KPI cards and required single panels/table/chart; local search; binding errors; keyboard/focus; DPI; table virtualization; unavailable service | ViewModel tests plus real WPF UI inspection and screenshots with synthetic data |
 | Performance | Idle, typical load, burst, long soak, UI open/closed, offline queue stress | Record OS/build/CPU/RAM/config; CPU, working set, event loss, disk growth, queue size, UI latency; targets require baseline and agreement |
-| Single-file artifact | Fresh machine, protected native extraction, permission failure, hostile pre-created path/reparse point, concurrent starts, service identity | Actual publish output on target Windows architecture; build success is insufficient |
+| Setup/installed payload | One native setup download, fresh machine, protected complete payload/staging, permission failure, hostile environment/reparse paths, concurrent starts, service identity | Actual setup and folder-publish output on target Windows; standard-token app-local smoke is not elevated trust evidence |
 | Upgrade/rollback | Stop timeout, live WAL, interrupted replacement, failed migration/startup, restore old compatible pair, settings/key/ACL preservation | Disposable Windows 11 snapshots with recovery; record each outcome |
 | Signing/release | Development unsigned label, final Authenticode signature and trust/timestamp verification, altered artifact rejection, final hash | Protected release pipeline plus Windows verifier on final artifact |
 | CI/security | Pinned actions and least privilege, untrusted PR boundaries, secret/artifact handling, AI prompt-injection paths when applicable | Workflow review and targeted checks; no observed machine history uploaded |
 
 Every actual run must record date, code/artifact revision or hash, OS/build, architecture, elevation, scenario, result, and limitations. Use passed, failed, blocked, not run, or not applicable with reasons. Do not report an aggregate pass while required Windows rows remain unrun.
 
-## Phase 1 feasibility acceptance (all currently NOT RUN)
+## Phase 1 feasibility acceptance (consult result files for partial evidence)
 
 | ID | Scenario | Acceptance/evidence |
 | --- | --- | --- |
-| F01 | Sole App publish with Service as bundled assembly; --service/default/--background dispatch | Actual win-x64 artifact; service never constructs WPF/tray, UI normal token, no runtime installation required |
-| F02 | Pre-managed extraction across every privileged role with hostile inherited variables and pre-created/reparse paths | Actual native load paths/ACLs before managed entry; no ordinary-user-writable native code loaded by privileged process |
+| F01 | Stock self-contained folder payload, Service as referenced assembly, one native setup download; --service/default/--background dispatch | Actual win-x64 payload/setup; service never constructs WPF/tray, UI normal token, no runtime installation required |
+| F02 | Trusted setup staging and pre-managed loading/environment across privileged roles, hostile variables and pre-created/reparse paths | Actual native load paths/ACLs before managed entry; no ordinary-user-writable privileged code, no installed bundle extraction or unsafe startup hooks |
 | F03 | ETW/DNS actual schemas and capture privileges | OS/build, provider/event IDs+version/payload coverage, safe test-generated traffic and loss metrics; raw history stays local |
 | F04 | ProcessKey creation FILETIME, PID reuse, snapshot IPv4/IPv6/TCP/UDP | Unknown attribution where evidence missing; no remote UDP/byte claims from absent fields |
 | F05 | Actual data/admin pipe clients, remote rejection, squatting/server check, failing impersonation | Owner/admin/filtered/unrelated identity outcomes recorded; secret not sent before peer verification |
 | F06 | DPAPI scope and service-only DB/WAL/SHM/key ACLs | Ordinary users denied direct files; owner UI can query authorized history but cannot read stored plaintext keys |
-| F07 | SQLite native dependency in actual bundle, WAL concurrency, consistent backup and bounded workers | Correct native load context, no main-file-only backup, overflow counted/gap visible, finite shutdown |
+| F07 | SQLite native dependency in actual installed payload, WAL concurrency, consistent backup and bounded workers | Correct native load context, no main-file-only backup, overflow counted/gap visible, finite shutdown |
 | F08 | Service identity, install/start/stop/crash cleanup and component recovery | Measured minimum privilege choice; only owned ETW sessions affected; bounded retries/no false Healthy |
 | F09 | Test project discovery/build/Windows smoke CI | SDK/dependency versions pinned, actual nonzero discovered tests and explicit skip/block results; hosted CI not substituted for F02-F08 |
 
-No test totals exist yet: application tests executed = 0. Setup/document checks are not application tests.
+The earlier design-stage zero-test snapshot is superseded by actual phase evidence. Foundation suite has 32 cases; the separate installed-layout script characterizes a real artifact without adding xUnit cases. Neither closes F02-F08 privileged/service acceptance.
 
 ## Additional V3 acceptance coverage
 

@@ -1,5 +1,15 @@
 # Phase 1 execution ledger — docs/DEVELOPMENT_PLAN.md
 
+## Latest: approved route B and bounded folder probe
+
+2026-11-07: user "hansi daha uygundursa onunla" delegated the presented packaging choice. Ruling: select recommended B, one native setup download with protected installed stock self-contained files — avoids a custom runtime-host servicing fork; costs multiple installed companion files and complete-directory update/rollback validation. This supersedes the earlier pending-choice stop below, not the privileged acceptance gate. Significant build choice stated to user; no repeat A/B approval required. Existing feature workspace retained; no unrelated changes overlapped.
+
+Task installed-layout characterization: script first failed as expected for missing NetWatch.exe; profile added and actual folder publish passed. Script then passed real WPF pixel/SQLite/runtime/native-path checks with synthetic extraction/runtime-root overrides; rejected old single-file output for missing NetWatch.dll before launch. Full suite 32/32, Release build 0 warnings/0 errors. Actual payload 450 files, 164305456 bytes; entry hash and limits recorded in INSTALLED_LAYOUT_RESULTS.md. No C# product/test source change and no installed/elevated launch.
+
+Fresh review: no Critical/Important in scoped amendment/probe. Reviewer noted the still-being-written results record and historical pending-choice status; planned evidence/status updates now supplied. No other minor finding was raised for this new task. Earlier single-file-script recursive-regression minor remains deferred for that historical comparator. Declined privileged/setup/ACL/profiler/service/rollback/signing claims remain unverified exactly as listed in INSTALLED_LAYOUT_RESULTS.md; treating the developer-owned probe as trusted would risk privileged code loading. No product-code fix needed.
+
+## Earlier execution record (historical states)
+
 2026-11-07: user approved architecture and Phase 1 with "davam et". No Phase 2 approval.
 
 Pre-flight: P1.1 role contracts feed the packaging probe; App alone publishes and Service is a library. P1.2 extraction feasibility gates P1.3-P1.6 broad implementation. No pre-existing product code/tests/Git repository.
@@ -33,3 +43,9 @@ Final: fixed fresh review's Important elevated-test-launch finding — Launcher_
 Final: minor (deferred): the reusable single-file script's top-level count does not catch nested future companion files. Current artifact was separately checked recursively; keep this regression gap visible for packaging hardening.
 
 Final: all reviewer-set-aside behavior remains explicitly incomplete as listed in REVIEW.md; no Phase 1 completion, Phase 2 advance, privileged integration, CI or release claim. No merge/push/publication occurred. Keep this partial-phase ledger rather than deleting it under a completed-plan cleanup rule.
+
+2026-11-07 continuation: user "davam et hamsin" approved the proposed bounded native-startup investigation. Inspected SDK 10.0.403 targets and official runtime v10.0.14 source (commit 6aa72daa24f66c01c3d7b6a32519e9d21396deec). The examined singlefilehost integration links coreclr_static and requires a custom native runtime-host build, materially expanding the proposed small bootstrap's maintenance surface. No native compiler/SDK located in the inspected standard locations; no system tooling installed.
+
+Ruling: honor the approved proposal's stop condition instead of silently adopting a custom runtime-host maintenance fork or changing the installed product layout — require the concrete A/B architecture choice in NATIVE_STARTUP_FINDINGS.md. Cost: implementation waits for that decision; accepting either route without it would impose an unapproved servicing burden or change strict same-EXE roles. This is not a conclusion that all alternative packaging designs are impossible.
+
+Continuation verification: full Release solution suite re-run, exit 0, 32 passed/0 failed/0 skipped under a real non-elevated Windows token. Product/test source unchanged. Native-first and elevated/SCM tests remain unrun; Phase 1 incomplete. This continuation changes documentation and approval/evidence records only.

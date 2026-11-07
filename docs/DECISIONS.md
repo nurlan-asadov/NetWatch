@@ -13,7 +13,7 @@ V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence
 | ID | Requirement |
 | --- | --- |
 | R01 | Windows 11 x64; C#/.NET 10 LTS; WPF MVVM/CommunityToolkit; TraceEvent/native APIs; xUnit. |
-| R02 | One self-contained win-x64 NetWatch.exe; --service, desktop default, --background; controlled install/uninstall/upgrade/repair/status. Service independent of user UI. |
+| R02 | Amended route B: one native setup EXE; protected installed stock self-contained win-x64 files. NetWatch.exe retains --service, desktop default, --background and controlled install/uninstall/upgrade/repair/status. Service independent of user UI. |
 | R03 | Hybrid ETW plus IPv4/IPv6 TCP/UDP snapshots; real schemas verified on Windows; accurate provenance and gaps. |
 | R04 | ProcessKey = PID + ProcessCreationTime; path/parent/command line/SHA256/signature/publisher/hosted services; Unknown Process when uncertain. |
 | R05 | DNS history/correlation local-only; no observed domain/hash indicator egress, diagnostics leak or manual domain reputation in V1. |
@@ -30,7 +30,7 @@ V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence
 | R16 | Exactly Active Connections, Unique External IPs, Threat Alerts; one Network Activity chart, one System Health panel and one Recent Connections table. |
 | R17 | V3 palette; Geist Sans/Mono; monochrome Lucide-style icons; compact sidebar/search, all dedicated pages and 100/150/200% DPI. |
 | R18 | CSV/JSON/PDF from genuine records; local filtering/redaction and CSV formula defense; no API keys. |
-| R19 | Protected Program Files/ProgramData; secure native extraction before privileged loading; no installed runtime/auxiliary product dependency; WPF trimming off. |
+| R19 | Protected complete Program Files payload/ProgramData; native setup staging and pre-managed installed loading/environment verified before privilege use; no installed runtime prerequisite; WPF trimming off. Stock runtime binaries, no custom-host fork. |
 | R20 | Manual-only upgrades, consistent backup, protected helper, health verification, automatic compatible rollback attempts and honest failed-recovery reporting. |
 | R21 | Unsigned development allowed; Authenticode public release, protected signing keys and SHA256; no guarantee of suppressed SmartScreen warnings. |
 | R22 | Windows CI locked restore/build/test/analyzers/dependency/security/publish/artifact checks; elevated validation separate; no actual history/captures uploaded. |
@@ -51,10 +51,10 @@ V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence
 
 | Item | When/how |
 | --- | --- |
-| Pre-managed extraction across initial UAC/SCM/helper launches | Phase 1 feasibility gate; Main cannot retroactively protect native loading |
+| Trusted setup/payload/runtime environment across initial UAC/SCM/helpers | Phase 1 route-B feasibility gate; Main cannot retroactively protect native loading |
 | Actual ETW/DNS schemas and production service identity/privileges | Phase 1 elevated Windows evidence |
 | Exact SDK/dependency versions, license/security state, provider contracts | Verify and pin during the approved relevant phase |
-| SDK availability | Current dotnet host reports no SDK; prepare local .NET 10 SDK in approved Phase 1 |
+| SDK availability | Local SDK 10.0.403 installed and verified; no system SDK change |
 | Elevated tests | Current process is not elevated; arrange controlled real Windows test execution and report missing evidence |
 | GitHub remote | Plugin works; no accessible NetWatch search match; select exact destination before any push |
 | Signing certificate | Protected release infrastructure/user selection before public release |
@@ -62,4 +62,8 @@ V3 sections 0, 25 and 27 require architecture, contracts/schema, risks, sequence
 
 ## Approval record
 
+Latest, 2026-11-07: the user delegated the choice with "hansi daha uygundursa onunla". Builder selects recommended **B**: one native setup download, stock self-contained .NET folder payload installed under protected Program Files. Strict one-installed-file packaging is superseded; C#/.NET 10/WPF, existing installed entry/roles, all DNS privacy and privileged-loading rules remain. Amendment: DEPLOYMENT_LAYOUT.md. Proceed with bounded Phase 1 folder-publish characterization; no Phase 2, service installation, firewall mutation, system tooling or public publication is implied. Native installer technology and pre-managed environment policy still need evidence. Historical approval entries below describe the state at their time, not the latest packaging choice.
+
 2026-11-07: the user replied "davam et" to the explicit architecture/Phase 1 approval request. Architecture and the proposed Phase 1 work package are approved. Work proceeds in the existing local workspace. Phase 2, remote repository publication, release signing and firewall mutations are not authorized by this approval. Privileged feasibility tests require the suitable Windows/elevation environment described in the plan.
+
+2026-11-07: the user replied "davam et hamsin" to the native-startup extension request. The bounded Phase 1 investigation is approved. Inspection of the pinned SDK and runtime source shows the examined same-EXE source-integration route includes the statically linked runtime host, not merely a stand-alone launcher. Per the extension's explicit stop condition, adoption of this maintenance surface versus a changed installed layout requires a new concrete architecture choice. Neither alternative is adopted. Details and sources: `verification/phase-1/NATIVE_STARTUP_FINDINGS.md`.

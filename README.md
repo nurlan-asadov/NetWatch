@@ -13,11 +13,13 @@ Run from this repository in PowerShell:
 ./.dotnet/dotnet.exe restore NetWatch.slnx --locked-mode
 ./.dotnet/dotnet.exe build NetWatch.slnx --configuration Release
 ./.dotnet/dotnet.exe test --solution NetWatch.slnx --configuration Release
-./.dotnet/dotnet.exe publish src/NetWatch.App/NetWatch.App.csproj --configuration Release -p:PublishProfile=Feasibility
-./scripts/Test-SingleFile.ps1
+./.dotnet/dotnet.exe publish src/NetWatch.App/NetWatch.App.csproj --configuration Release -p:PublishProfile=InstalledLayoutFeasibility
+./scripts/Test-InstalledLayout.ps1
 ```
 
-The pinned SDK is installed under .dotnet without changing the system installation. Native Microsoft.Testing.Platform is selected explicitly in global.json. Test-SingleFile must run without elevation and characterizes actual extraction; it does **not** certify privileged startup.
+The pinned SDK is installed under .dotnet without changing the system installation. Native Microsoft.Testing.Platform is selected explicitly in global.json. Test-InstalledLayout must run without elevation and characterizes actual WPF/SQLite app-local native loading; it does **not** certify protected installation or privileged startup.
+
+Approved packaging: one native setup download, stock self-contained companion files installed in a protected folder. See [the deployment amendment](docs/DEPLOYMENT_LAYOUT.md). The installer is not implemented yet. The Feasibility profile and Test-SingleFile script remain historical non-deployable extraction comparisons, not the selected release route.
 
 Build outputs, native probe caches and local test artifacts are ignored. Never add real DNS/network history, ETL/dumps, API keys or signing keys to this repository.
 
