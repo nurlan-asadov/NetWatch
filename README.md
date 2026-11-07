@@ -2,7 +2,7 @@
 
 Windows 11 x64 network intelligence application under development from [the supplied V3 specification](docs/MASTER_PROMPT_V3.md).
 
-Current status: **tested component foundations and packaging feasibility; not a usable network monitor or deployable release.** Live ETW/service composition, authenticated request dispatch, firewall control, connected desktop/tray and native installer are still missing. The feasibility executable refuses privileged roles; do not install or elevate it.
+Current status: **tested component foundations, offline WPF/tray shell and packaging feasibility; not a deployable release.** Read-only authenticated pipe dispatch and a peer-verifying desktop client exist; installed service composition, live ETW, complete dedicated screens, firewall control and native installer are unfinished. Privileged application roles remain disabled. The isolated native bootstrap test is not a supported installation procedure. See the [desktop/native checkpoint](docs/verification/DESKTOP_NATIVE_CHECKPOINT.md).
 
 Implemented components include IPv4/IPv6 TCP/UDP snapshot parsing/native reads, conservative process lifetime evidence, bounded local DNS correlation, SQLite WAL history/seek paging/incremental backup, local pipe framing/token policy, public-IP-only provider adapters and a durable consent-aware pending queue. Provider tests use fake HTTP responses; no live compatibility or real provider lookup is claimed. See the [delivery ledger](docs/DELIVERY_PROGRESS.md) for limitations and review fixes.
 

@@ -68,6 +68,8 @@ jobs:
           Copy-Item -LiteralPath 'artifacts/native-host/NetWatch.exe' -Destination 'artifacts/publish/installed-layout-feasibility/NetWatch.exe' -Force
       - name: Verify native bootstrap with hostile synthetic loader environment
         run: ./scripts/Invoke-HostedWindowsTests.ps1 -Mode NativeBootstrap
+      - name: Verify elevated native payload ACLs before runtime loading
+        run: ./scripts/Test-ProtectedNativeBootstrap.ps1 -PublishDirectory artifacts/publish/installed-layout-feasibility -ReportPath artifacts/protected-native-results.txt
       - name: Hash final native-entry payload
         run: |
           $payload = Join-Path $PWD 'artifacts/publish/installed-layout-feasibility'

@@ -6,6 +6,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Data.Sqlite;
 using NetWatch.Contracts.Hosting;
+using NetWatch.App.Desktop;
+using Brushes = System.Windows.Media.Brushes;
 
 namespace NetWatch.App;
 
@@ -21,16 +23,16 @@ internal static class Program
             using var identity = WindowsIdentity.GetCurrent();
             var elevated = new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
 
-            // This managed guard is NOT pre-extraction protection. The feasibility artifact
-            // must not be used for elevation/installation until the native startup gate is solved.
-            if (elevated || role is LaunchRole.Service or LaunchRole.Install or LaunchRole.Uninstall
+            // Only the native executable can attest to checks BEFORE private runtime loading.
+            if ((elevated && !NativeStartupProof.IsVerified()) || role is LaunchRole.Service or LaunchRole.Install or LaunchRole.Uninstall
                 or LaunchRole.Upgrade or LaunchRole.Repair)
             {
                 Console.Error.WriteLine("Privileged execution is disabled: protected pre-managed startup is not verified.");
                 return 78;
             }
 
-            if (role == LaunchRole.RuntimeProbe) return ProbeRuntime();
+            if (role == LaunchRole.RuntimeProbe) return ProbeRuntime(elevated);
+            if (elevated) return 78; // UI remains standard-token only; admin application roles not enabled yet.
             if (role == LaunchRole.Status)
             {
                 Console.WriteLine(JsonSerializer.Serialize(new
@@ -43,10 +45,7 @@ internal static class Program
                 return 0;
             }
 
-            // Phase 5 owns the desktop/tray experience. Avoid presenting a fake dashboard
-            // or treating the recognized --background flag as an implemented tray feature.
-            Console.Error.WriteLine("Desktop and tray execution are not implemented in this Phase 1 feasibility artifact.");
-            return 78;
+            return DesktopHost.Run(role == LaunchRole.Background);
         }
         catch (ArgumentException)
         {
@@ -61,7 +60,7 @@ internal static class Program
         }
     }
 
-    private static int ProbeRuntime()
+    private static int ProbeRuntime(bool elevated)
     {
         // Actual WPF rendering and in-memory SQLite exercise native dependency loading.
         // No capture session, provider request, persistent history, window or service is started.
@@ -92,7 +91,7 @@ internal static class Program
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             Role = "RuntimeProbe",
-            IsElevated = false,
+            IsElevated = elevated,
             Runtime = Environment.Version.ToString(),
             Is64Bit = Environment.Is64BitProcess,
             WpfRenderedWidth = bitmap.PixelWidth,

@@ -1,13 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
     <OutputType>Exe</OutputType>
     <IsTestProject>true</IsTestProject>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
     <Compile Include="../Shared/FeasibilityApp.cs" Link="TestSupport/FeasibilityApp.cs" />
-    <ProjectReference Include="../../src/NetWatch.App/NetWatch.App.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/NetWatch.App/NetWatch.App.csproj" />
     <ProjectReference Include="../../src/NetWatch.Contracts/NetWatch.Contracts.csproj" />
     <ProjectReference Include="../../src/NetWatch.Core/NetWatch.Core.csproj" />
     <ProjectReference Include="../../src/NetWatch.Infrastructure/NetWatch.Infrastructure.csproj" />
