@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-07",
+  "timezone": "Asia/Baku",
+  "installation_method": "bundled skill-installer with exact GitHub revisions; custom files created with apply_patch",
+  "upstream_skill_root": "C:/Users/asadov/.codex/skills",
+  "project_skill_root": ".agents/skills",
+  "upstream_skill_count": 76,
+  "project_skill_count": 4,
+  "scope_notes": [
+    "Skill-file installation, not marketplace plugin installation.",
+    "No SDK, LSP, MCP, host configuration, Windows service, firewall or application code installed.",
+    "The complete user-supplied V3 is now authoritative in docs/MASTER_PROMPT_V3.md; provenance is in docs/SPEC_PROVENANCE.md. Old V2 recovery is no longer required.",
+    "Original security-audit skill preserved."
+  ],
+  "upstream_sources": [
+    {
+      "repository": "dotnet/skills",
+      "commit": "96c3d68dad2855e3ab5178aa1a262789d86a1466",
+      "installer_ref": "96c3d68dad2855e3ab5178aa1a262789d86a1466",
+      "source_url": "https://github.com/dotnet/skills/tree/96c3d68dad2855e3ab5178aa1a262789d86a1466",
+      "skills": [
+        {
+          "name": "analyzing-dotnet-performance",
+          "upstream_path": "plugins/dotnet-diag/skills/analyzing-dotnet-performance",
+          "installed_path": "C:/Users/asadov/.codex/skills/analyzing-dotnet-performance",
+          "skill_md_sha256": "66d06c577cf6cf55d548318c10bd80de3c8ee5495bea1f6d20d277ddde63ea83",
+          "file_count": 8
+        },
+        {
+          "name": "android-tombstone-symbolication",
+          "upstream_path": "plugins/dotnet-diag/skills/android-tombstone-symbolication",
+          "installed_path": "C:/Users/asadov/.codex/skills/android-tombstone-symbolication",
+          "skill_md_sha256": "3e25d754833c1a362b3d1968cc81ab75b0d1824b161c3ab9d14113a41cacbe9f",
+          "file_count": 2
+        },
+        {
+          "name": "apple-crash-symbolication",
+          "upstream_path": "plugins/dotnet-diag/skills/apple-crash-symbolication",
+          "installed_path": "C:/Users/asadov/.codex/skills/apple-crash-symbolication",
+          "skill_md_sha256": "c8db1d3298cb94e321c47b29fdc0a611b22716b4fc72c32442db0d717de79198",
+          "file_count": 3
+        },
+        {
+          "name": "clr-activation-debugging",
+          "upstream_path": "plugins/dotnet-diag/skills/clr-activation-debugging",
+          "installed_path": "C:/Users/asadov/.codex/skills/clr-activation-debugging",
+          "skill_md_sha256": "de030774c23c61b3297e82af68e1b15e37e2ad8df4028a54975b2a5af3183762",
+          "file_count": 4
+        },
+        {
+          "name": "dotnet-trace-collect",
+          "upstream_path": "plugins/dotnet-diag/skills/dotnet-trace-collect",
+          "installed_path": "C:/Users/asadov/.codex/skills/dotnet-trace-collect",
+          "skill_md_sha256": "a701fd47f61e196b456cea55699d2e523cc8fc37f382e53d241c153b1c21a494",
+          "file_count": 6
+        },
+        {
+          "name": "dump-collect",
+          "upstream_path": "plugins/dotnet-diag/skills/dump-collect",
+          "installed_path": "C:/Users/asadov/.codex/skills/dump-collect",
+          "skill_md_sha256": "d00af814b354faae10cd78fedf7c94a78de6e64f04d4c15703b8fbac5e08e2e2",
+          "file_count": 4
+        },
+        {
+          "name": "microbenchmarking",
+          "upstream_path": "plugins/dotnet-diag/skills/microbenchmarking",
+          "installed_path": "C:/Users/asadov/.codex/skills/microbenchmarking",
+          "skill_md_sha256": "64dab692a441a8af87b40cda1f3c2c9e5046551446fdea55d2801eaabb34785e",
+          "file_count": 6
+        },
+        {
+          "name": "binlog-failure-analysis",
+          "upstream_path": "plugins/dotnet-msbuild/skills/binlog-failure-analysis",
+          "installed_path": "C:/Users/asadov/.codex/skills/binlog-failure-analysis",
+          "skill_md_sha256": "fad9baa1a00f1d2af4599118cd061260ee7c60b1ca7969e01e9110835d5b6ecd",
+          "file_count": 1
+        },
+        {
+          "name": "binlog-generation",
+          "upstream_path": "plugins/dotnet-msbuild/skills/binlog-generation",
+          "installed_path": "C:/Users/asadov/.codex/skills/binlog-generation",
+          "skill_md_sha256": "dce87c222945463e43c9fd03fbd6b2496e6ba5e91ee9127df5c0e82361f9ba87",
+          "file_count": 1
+        },
+        {
+          "name": "build-parallelism",
+          "upstream_path": "plugins/dotnet-msbuild/skills/build-parallelism",
+          "installed_path": "C:/Users/asadov/.codex/skills/build-parallelism",
+          "skill_md_sha256": "94640a2747a9ad14aea5b6a9a41a68f582780b9521aad2ada233460cbedce636",
+          "file_count": 1
+        },
+        {
+          "name": "build-perf-baseline",
+          "upstream_path": "plugins/dotnet-msbuild/skills/build-perf-baseline",
+          "installed_path": "C:/Users/asadov/.codex/skills/build-perf-baseline",
+          "skill_md_sha256": "cc693e751d464aefe15f35c4cd2b9cfbf9f0e50eb02b242f18e8142c83470486",
+          "file_count": 1
+        },
+        {
+          "name": "build-perf-diagnostics",
+          "upstream_path": "plugins/dotnet-msbuild/skills/build-perf-diagnostics",
+          "installed_path": "C:/Users/asadov/.codex/skills/build-perf-diagnostics",
+          "skill_md_sha256": "c773e46413da28a54876a45156608e3dfaad99e00a445d227e7c2e93241564f7",
+          "file_count": 1
+        },
+        {
+          "name": "check-bin-obj-clash",
+          "upstream_path": "plugins/dotnet-msbuild/skills/check-bin-obj-clash",
+          "installed_path": "C:/Users/asadov/.codex/skills/check-bin-obj-clash",
+          "skill_md_sha256": "93eeb8fb59b866163e97975574bb8ef501499be1e226aa8ed741e79253175510",
+          "file_count": 1
+        },
+        {
+          "name": "copy-to-output-directory",
+          "upstream_path": "plugins/dotnet-msbuild/skills/copy-to-output-directory",
+          "installed_path": "C:/Users/asadov/.codex/skills/copy-to-output-directory",
+          "skill_md_sha256": "f099db9b3165ca2e49e4c3117612ef2d4e133af67c4a33b9b32775c9b493e52c",
+          "file_count": 1
+        },
+        {
+          "name": "directory-build-organization",
+          "upstream_path": "plugins/dotnet-msbuild/skills/directory-build-organization",
+          "installed_path": "C:/Users/asadov/.codex/skills/directory-build-organization",
+          "skill_md_sha256": "747e01fe8e1e78f65b52527b066d7e195375351749996c8e03dbed21e4720af4",
+          "file_count": 4
+        },
+        {
+          "name": "eliminate-redundant-restores",
+          "upstream_path": "plugins/dotnet-msbuild/skills/eliminate-redundant-restores",
+          "installed_path": "C:/Users/asadov/.codex/skills/eliminate-redundant-restores",
+          "skill_md_sha256": "178c6b44ae9d5a4b5aedefa73b1366be7d389e07a3c855e2bdceeb54cc435e74",
+          "file_count": 1
+        },
+        {
+          "name": "eval-performance",
+          "upstream_path": "plugins/dotnet-msbuild/skills/eval-performance",
+          "installed_path": "C:/Users/asadov/.codex/skills/eval-performance",
+          "skill_md_sha256": "b8cf15c63dcd1f7b97b474c66f328154d492e9eafe50cc2e0c0fd9e3150d235c",
+          "file_count": 1
+        },
+        {
+          "name": "extension-points",
+          "upstream_path": "plugins/dotnet-msbuild/skills/extension-points",
+          "installed_path": "C:/Users/asadov/.codex/skills/extension-points",
+          "skill_md_sha256": "fdc86938bd6279a5d3abe2adb49606ce675d91534798cff9e89075e903adff09",
+          "file_count": 1
+        },
+        {
+          "name": "find-repeated-work-within-one-build",
+          "upstream_path": "plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build",
+          "installed_path": "C:/Users/asadov/.codex/skills/find-repeated-work-within-one-build",
+          "skill_md_sha256": "03bfd9ece8e773d050c0ce48a56a0cfc9df8f1dd4db7a97dfbecd83991c62f63",
+          "file_count": 1
+        },
+        {
+          "name": "including-generated-files",
+          "upstream_path": "plugins/dotnet-msbuild/skills/including-generated-files",
+          "installed_path": "C:/Users/asadov/.codex/skills/including-generated-files",
+          "skill_md_sha256": "8216b42f0b12361abc85ad4c439a4c90f728ceccaf7ff184898ff9a99b2336b9",
+          "file_count": 1
+        },
+        {
+          "name": "incremental-build",
+          "upstream_path": "plugins/dotnet-msbuild/skills/incremental-build",
+          "installed_path": "C:/Users/asadov/.codex/skills/incremental-build",
+          "skill_md_sha256": "d5c40ed571260020c4616f903d097cbd280961ad9dd8031f8cf2dd367bbdbd46",
+          "file_count": 1
+        },
+        {
+          "name": "item-management",
+          "upstream_path": "plugins/dotnet-msbuild/skills/item-management",
+          "installed_path": "C:/Users/asadov/.codex/skills/item-management",
+          "skill_md_sha256": "dacc4c4c05d7555224b7212411e6151f4a9beca460f2b02c05b63dfc073f8d2e",
+          "file_count": 1
+        },
+        {
+          "name": "msbuild-antipatterns",
+          "upstream_path": "plugins/dotnet-msbuild/skills/msbuild-antipatterns",
+          "installed_path": "C:/Users/asadov/.codex/skills/msbuild-antipatterns",
+          "skill_md_sha256": "9bd1780bd671c5ce3774d3857cb6323ef61ca1e99faae9d2579552bf130ad230",
+          "file_count": 4
+        },
+        {
+          "name": "msbuild-modernization",
+          "upstream_path": "plugins/dotnet-msbuild/skills/msbuild-modernization",
+          "installed_path": "C:/Users/asadov/.codex/skills/msbuild-modernization",
+          "skill_md_sha256": "5329062e9a28f072771f5a36b17a36c9c7db894ad32eb20dfe7bd3bb8370b74a",
+          "file_count": 1
+        },
+        {
+          "name": "property-patterns",
+          "upstream_path": "plugins/dotnet-msbuild/skills/property-patterns",
+          "installed_path": "C:/Users/asadov/.codex/skills/property-patterns",
+          "skill_md_sha256": "fa35856fde19371c9de57c518c468a02e8fe26a80b4ee99a5a680cf1449582fd",
+          "file_count": 1
+        },
+        {
+          "name": "resolve-project-references",
+          "upstream_path": "plugins/dotnet-msbuild/skills/resolve-project-references",
+          "installed_path": "C:/Users/asadov/.codex/skills/resolve-project-references",
+          "skill_md_sha256": "5aa288d6f2204bdf7c3519a74596b9c7c501e9e655c1cd0369a3b877fa732fd9",
+          "file_count": 1
+        },
+        {
+          "name": "target-authoring",
+          "upstream_path": "plugins/dotnet-msbuild/skills/target-authoring",
+          "installed_path": "C:/Users/asadov/.codex/skills/target-authoring",
+          "skill_md_sha256": "e39b9ad0bfe65746c8110f971847a1dd8988feccc10b8ad19674ab544926bcc0",
+          "file_count": 1
+        },
+        {
+          "name": "troubleshoot-binlog-mcp",
+          "upstream_path": "plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp",
+          "installed_path": "C:/Users/asadov/.codex/skills/troubleshoot-binlog-mcp",
+          "skill_md_sha256": "3fdcbbdcdbe1d07d2dc79c4481866a4ea238848966349151bf5d42f7cf029fba",
+          "file_count": 1
+        },
+        {
+          "name": "assertion-quality",
+          "upstream_path": "plugins/dotnet-test/skills/assertion-quality",
+          "installed_path": "C:/Users/asadov/.codex/skills/assertion-quality",
+          "skill_md_sha256": "6c6cc5d4646a8b1eeaae7bf3db18ea5418fce35e48cc4f84a9493d3890a5a107",
+          "file_count": 1
+        },
+        {
+          "name": "code-testing-agent",
+          "upstream_path": "plugins/dotnet-test/skills/code-testing-agent",
+          "installed_path": "C:/Users/asadov/.codex/skills/code-testing-agent",
+          "skill_md_sha256": "76f48e19182a147c02d8e8ab87f8cb1492ade20bd118b48ebf2d65f799682dbd",
+          "file_count": 1
+        },
+        {
+          "name": "code-testing-extensions",
+          "upstream_path": "plugins/dotnet-test/skills/code-testing-extensions",
+          "installed_path": "C:/Users/asadov/.codex/skills/code-testing-extensions",
+          "skill_md_sha256": "81149d3622f5e358e45d17e2e566077b12c92db311f696d130ea6fc32d95cfc0",
+          "file_count": 22
+        },
+        {
+          "name": "code-testing",
+          "upstream_path": "plugins/dotnet-test/skills/code-testing",
+          "installed_path": "C:/Users/asadov/.codex/skills/code-testing",
+          "skill_md_sha256": "1a6adfcfe2d3be48c7ad2a72b1d1bd09991cfe5f5273708e58c88e84865fb332",
+          "file_count": 2
+        },
+        {
+          "name": "coverage-analysis",
+          "upstream_path": "plugins/dotnet-test/skills/coverage-analysis",
+          "installed_path": "C:/Users/asadov/.codex/skills/coverage-analysis",
+          "skill_md_sha256": "ce960ce57da398846d219bd4e952fd9ad6b9772f3b17d544d9fb59bfd41603f4",
+          "file_count": 8
+        },
+        {
+          "name": "crap-score",
+          "upstream_path": "plugins/dotnet-test/skills/crap-score",
+          "installed_path": "C:/Users/asadov/.codex/skills/crap-score",
+          "skill_md_sha256": "dd5a49f1a9a3a10e3d41a4e9552573c5d0a076120bcd00dd8225d1013b2f6fba",
+          "file_count": 1
+        },
+        {
+          "name": "detect-static-dependencies",
+          "upstream_path": "plugins/dotnet-test/skills/detect-static-dependencies",
+          "installed_path": "C:/Users/asadov/.codex/skills/detect-static-dependencies",
+          "skill_md_sha256": "f7f6edd9b24b4fb9286a5e8a2228aa2c38cb05e2216a3bd57dd62c365086d796",
+          "file_count": 1
+        },
+        {
+          "name": "filter-syntax",
+          "upstream_path": "plugins/dotnet-test/skills/filter-syntax",
+          "installed_path": "C:/Users/asadov/.codex/skills/filter-syntax",
+          "skill_md_sha256": "64c294d0fc2d0c4d5887d391c6684429fc4d7a66b6b9f99a475e6abe390c5d19",
+          "file_count": 1
+        },
+        {
+          "name": "find-untested-sources",
+          "upstream_path": "plugins/dotnet-test/skills/find-untested-sources",
+          "installed_path": "C:/Users/asadov/.codex/skills/find-untested-sources",
+          "skill_md_sha256": "c1777c1c9a19e9855e87b4db5e1b9b9df349983e16dba2ba9e761fcac52cb83e",
+          "file_count": 3
+        },
+        {
+          "name": "generate-testability-wrappers",
+          "upstream_path": "plugins/dotnet-test/skills/generate-testability-wrappers",
+          "installed_path": "C:/Users/asadov/.codex/skills/generate-testability-wrappers",
+          "skill_md_sha256": "58aac0affca5c0a56dab9e8e751f52ac4014533150355b734d6b5597ac8acec1",
+          "file_count": 1
+        },
+        {
+          "name": "grade-tests",
+          "upstream_path": "plugins/dotnet-test/skills/grade-tests",
+          "installed_path": "C:/Users/asadov/.codex/skills/grade-tests",
+          "skill_md_sha256": "56a352f916befea27b5a585348743ac650d9b3a4105a46080c671301cb642f3a",
+          "file_count": 1
+        },
+        {
+          "name": "migrate-static-to-wrapper",
+          "upstream_path": "plugins/dotnet-test/skills/migrate-static-to-wrapper",
+          "installed_path": "C:/Users/asadov/.codex/skills/migrate-static-to-wrapper",
+          "skill_md_sha256": "0f4dcf5f3808d0ed089f57916d64945a59769f55c65b6b30db7f17e119a974f7",
+          "file_count": 1
+        },
+        {
+          "name": "mtp-hot-reload",
+          "upstream_path": "plugins/dotnet-test/skills/mtp-hot-reload",
+          "installed_path": "C:/Users/asadov/.codex/skills/mtp-hot-reload",
+          "skill_md_sha256": "6b70dd2c0439dd54f56eb420fa61b82214b144a90c44850fd8be6200b68fdf38",
+          "file_count": 1
+        },
+        {
+          "name": "platform-detection",
+          "upstream_path": "plugins/dotnet-test/skills/platform-detection",
+          "installed_path": "C:/Users/asadov/.codex/skills/platform-detection",
+          "skill_md_sha256": "c824bf8f8cbf1233b8b0dbc6e38fae6ac2486c42a6a1f6553a6335daa6838c1a",
+          "file_count": 2
+        },
+        {
+          "name": "run-tests",
+          "upstream_path": "plugins/dotnet-test/skills/run-tests",
+          "installed_path": "C:/Users/asadov/.codex/skills/run-tests",
+          "skill_md_sha256": "7b9698bb5c1f172ca35695dc3b614957c2cb8badf7b230a4b8118d173650fe2b",
+          "file_count": 1
+        },
+        {
+          "name": "scaffold-dotnet-test-project",
+          "upstream_path": "plugins/dotnet-test/skills/scaffold-dotnet-test-project",
+          "installed_path": "C:/Users/asadov/.codex/skills/scaffold-dotnet-test-project",
+          "skill_md_sha256": "dfb06c39a27523f5135abd81fdc64ec86c200799af39d085b412510fb4c43683",
+          "file_count": 1
+        },
+        {
+          "name": "test-analysis-extensions",
+          "upstream_path": "plugins/dotnet-test/skills/test-analysis-extensions",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-analysis-extensions",
+          "skill_md_sha256": "2e442c224b78c5b07097fde53bf055060d2d703d4d90418e0e8a07af8cbda673",
+          "file_count": 12
+        },
+        {
+          "name": "test-anti-patterns",
+          "upstream_path": "plugins/dotnet-test/skills/test-anti-patterns",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-anti-patterns",
+          "skill_md_sha256": "01cf87008db2f6ffe17f397856d9ccb5080bbc869e4089baab9acee2e5b0027c",
+          "file_count": 1
+        },
+        {
+          "name": "test-gap-analysis",
+          "upstream_path": "plugins/dotnet-test/skills/test-gap-analysis",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-gap-analysis",
+          "skill_md_sha256": "1214a29071033d4b3da9f24062dcb517b88f7b1f7265a330f72521d92773495a",
+          "file_count": 3
+        },
+        {
+          "name": "test-smell-detection",
+          "upstream_path": "plugins/dotnet-test/skills/test-smell-detection",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-smell-detection",
+          "skill_md_sha256": "ea63c61cadcda2ef1da556836057e13f5827a1665b60dbc4371df508c8ebce16",
+          "file_count": 2
+        },
+        {
+          "name": "test-tagging",
+          "upstream_path": "plugins/dotnet-test/skills/test-tagging",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-tagging",
+          "skill_md_sha256": "57ff114eaa15ca9097ea746392b90619ca5e9c638ecb4f5b6c02aa6667fea833",
+          "file_count": 1
+        },
+        {
+          "name": "test-value-evidence",
+          "upstream_path": "plugins/dotnet-test/skills/test-value-evidence",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-value-evidence",
+          "skill_md_sha256": "25199cc2c189957da34fd9fa417c582a0033d75cfb1772b91caac7d4a135b634",
+          "file_count": 1
+        },
+        {
+          "name": "testability-obstacle",
+          "upstream_path": "plugins/dotnet-test/skills/testability-obstacle",
+          "installed_path": "C:/Users/asadov/.codex/skills/testability-obstacle",
+          "skill_md_sha256": "e5edc5a1cf9ed9e56a44133e857349a3a41fed51f2e4162473ae59977e391956",
+          "file_count": 1
+        },
+        {
+          "name": "writing-mstest-tests",
+          "upstream_path": "plugins/dotnet-test/skills/writing-mstest-tests",
+          "installed_path": "C:/Users/asadov/.codex/skills/writing-mstest-tests",
+          "skill_md_sha256": "0b279db26d24af215a18cbca8db05b70cce7f6f4a9f1541a2f2c7ade23321354",
+          "file_count": 2
+        },
+        {
+          "name": "csharp-expert",
+          "upstream_path": "plugins/dotnet/skills/csharp-expert",
+          "installed_path": "C:/Users/asadov/.codex/skills/csharp-expert",
+          "skill_md_sha256": "9ed04dc09f4eb894879cd568b0661d17da379c944e841d636eff48119a262ce9",
+          "file_count": 2
+        },
+        {
+          "name": "csharp-refactoring",
+          "upstream_path": "plugins/dotnet/skills/csharp-refactoring",
+          "installed_path": "C:/Users/asadov/.codex/skills/csharp-refactoring",
+          "skill_md_sha256": "4d7ef3b0abc08f44940565ddc336041fbde95b116c1894ba93abd455a332488c",
+          "file_count": 2
+        },
+        {
+          "name": "dotnet-breaking-changes",
+          "upstream_path": "plugins/dotnet/skills/dotnet-breaking-changes",
+          "installed_path": "C:/Users/asadov/.codex/skills/dotnet-breaking-changes",
+          "skill_md_sha256": "2dccf8ab440b6208557f0391bae7ac30cb5db9fcdd9c966e49541965eccdd2da",
+          "file_count": 5
+        },
+        {
+          "name": "msbuild",
+          "upstream_path": "plugins/dotnet/skills/msbuild",
+          "installed_path": "C:/Users/asadov/.codex/skills/msbuild",
+          "skill_md_sha256": "21a2d7feed0edbe5e1e2c9be7938f0f77f4b779a8526c0c362c9100ef8a97fe2",
+          "file_count": 13
+        },
+        {
+          "name": "setup-local-sdk",
+          "upstream_path": "plugins/dotnet/skills/setup-local-sdk",
+          "installed_path": "C:/Users/asadov/.codex/skills/setup-local-sdk",
+          "skill_md_sha256": "6b4904db9ae950da582f85dc2f4cf2adf586776d84ce805a273edb4045f1a74e",
+          "file_count": 1
+        }
+      ]
+    },
+    {
+      "repository": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "installer_ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "source_url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7",
+      "skills": [
+        {
+          "name": "brainstorming",
+          "upstream_path": "skills/brainstorming",
+          "installed_path": "C:/Users/asadov/.codex/skills/brainstorming",
+          "skill_md_sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+          "file_count": 8
+        },
+        {
+          "name": "diagnosing-superpowers",
+          "upstream_path": "skills/diagnosing-superpowers",
+          "installed_path": "C:/Users/asadov/.codex/skills/diagnosing-superpowers",
+          "skill_md_sha256": "3143de8695c5a2d63e8b1675f33837578076f464deb127c2ebdd0b46fceef886",
+          "file_count": 20
+        },
+        {
+          "name": "dispatching-parallel-agents",
+          "upstream_path": "skills/dispatching-parallel-agents",
+          "installed_path": "C:/Users/asadov/.codex/skills/dispatching-parallel-agents",
+          "skill_md_sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+          "file_count": 1
+        },
+        {
+          "name": "executing-plans",
+          "upstream_path": "skills/executing-plans",
+          "installed_path": "C:/Users/asadov/.codex/skills/executing-plans",
+          "skill_md_sha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+          "file_count": 3
+        },
+        {
+          "name": "finishing-a-development-branch",
+          "upstream_path": "skills/finishing-a-development-branch",
+          "installed_path": "C:/Users/asadov/.codex/skills/finishing-a-development-branch",
+          "skill_md_sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
+          "file_count": 1
+        },
+        {
+          "name": "receiving-code-review",
+          "upstream_path": "skills/receiving-code-review",
+          "installed_path": "C:/Users/asadov/.codex/skills/receiving-code-review",
+          "skill_md_sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+          "file_count": 1
+        },
+        {
+          "name": "requesting-code-review",
+          "upstream_path": "skills/requesting-code-review",
+          "installed_path": "C:/Users/asadov/.codex/skills/requesting-code-review",
+          "skill_md_sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+          "file_count": 2
+        },
+        {
+          "name": "subagent-driven-development",
+          "upstream_path": "skills/subagent-driven-development",
+          "installed_path": "C:/Users/asadov/.codex/skills/subagent-driven-development",
+          "skill_md_sha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d",
+          "file_count": 15
+        },
+        {
+          "name": "systematic-debugging",
+          "upstream_path": "skills/systematic-debugging",
+          "installed_path": "C:/Users/asadov/.codex/skills/systematic-debugging",
+          "skill_md_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+          "file_count": 6
+        },
+        {
+          "name": "test-driven-development",
+          "upstream_path": "skills/test-driven-development",
+          "installed_path": "C:/Users/asadov/.codex/skills/test-driven-development",
+          "skill_md_sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+          "file_count": 2
+        },
+        {
+          "name": "using-git-worktrees",
+          "upstream_path": "skills/using-git-worktrees",
+          "installed_path": "C:/Users/asadov/.codex/skills/using-git-worktrees",
+          "skill_md_sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd",
+          "file_count": 1
+        },
+        {
+          "name": "using-superpowers",
+          "upstream_path": "skills/using-superpowers",
+          "installed_path": "C:/Users/asadov/.codex/skills/using-superpowers",
+          "skill_md_sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+          "file_count": 8
+        },
+        {
+          "name": "verification-before-completion",
+          "upstream_path": "skills/verification-before-completion",
+          "installed_path": "C:/Users/asadov/.codex/skills/verification-before-completion",
+          "skill_md_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "file_count": 1
+        },
+        {
+          "name": "writing-plans",
+          "upstream_path": "skills/writing-plans",
+          "installed_path": "C:/Users/asadov/.codex/skills/writing-plans",
+          "skill_md_sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+          "file_count": 1
+        },
+        {
+          "name": "writing-skills",
+          "upstream_path": "skills/writing-skills",
+          "installed_path": "C:/Users/asadov/.codex/skills/writing-skills",
+          "skill_md_sha256": "8cb3ac68c6d8c4bb46886b998b09af7989643cab8bd0e46ee86dd62e64546bbe",
+          "file_count": 10
+        }
+      ]
+    },
+    {
+      "repository": "trailofbits/skills",
+      "commit": "e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff",
+      "installer_ref": "e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff",
+      "source_url": "https://github.com/trailofbits/skills/tree/e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff",
+      "skills": [
+        {
+          "name": "agentic-actions-auditor",
+          "upstream_path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+          "installed_path": "C:/Users/asadov/.codex/skills/agentic-actions-auditor",
+          "skill_md_sha256": "b2bdb88d559bc37e6c2c8314e28e7a2eb47e7cdd9da51e77da347d3517326dc0",
+          "file_count": 15
+        },
+        {
+          "name": "differential-review",
+          "upstream_path": "plugins/differential-review/skills/differential-review",
+          "installed_path": "C:/Users/asadov/.codex/skills/differential-review",
+          "skill_md_sha256": "f9af6a8193fc1a9f8ca3c54bb8d19095a5f20c9472ca6d014488bbde50b67da0",
+          "file_count": 7
+        },
+        {
+          "name": "spec-to-code-compliance",
+          "upstream_path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+          "installed_path": "C:/Users/asadov/.codex/skills/spec-to-code-compliance",
+          "skill_md_sha256": "eb0d91b50a9c06f50baf8763d1e23566897b9fa3e7ffcf13134eee4e1ccaefe5",
+          "file_count": 7
+        }
+      ]
+    },
+    {
+      "repository": "anthropics/skills",
+      "commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "installer_ref": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "source_url": "https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "skills": [
+        {
+          "name": "frontend-design",
+          "upstream_path": "skills/frontend-design",
+          "installed_path": "C:/Users/asadov/.codex/skills/frontend-design",
+          "skill_md_sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+          "file_count": 2
+        }
+      ]
+    }
+  ],
+  "project_files": [
+    {
+      "path": ".agents/skills/premium-wpf/SKILL.md",
+      "sha256": "452a51b0707d2da0327cdb88257365cad42873fbb5956c7735ad6e05977996e9"
+    },
+    {
+      "path": ".agents/skills/premium-wpf/references/dotnet-wpf.instructions.md",
+      "sha256": "7eaf412c98d74e9e8b097a426ce4c75a0e97e0fc1124cb06bbac980fccbe8086"
+    },
+    {
+      "path": ".agents/skills/premium-wpf/references/github-awesome-copilot-LICENSE",
+      "sha256": "2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7"
+    },
+    {
+      "path": ".agents/skills/testing-release/SKILL.md",
+      "sha256": "ce60fe35e5bf02c875ef7bb3418319f3f86977cf54eab22ba16198415048afdd"
+    },
+    {
+      "path": ".agents/skills/windows-etw/SKILL.md",
+      "sha256": "774cbebb345b0319a596f8775289bfe7f56a02fa0f73802fc89af26b0ceb4bcf"
+    },
+    {
+      "path": ".agents/skills/windows-security/SKILL.md",
+      "sha256": "c397fdbb04a6234b784a2f3c30dd7cb65124a3c8ed4a7265503406cd8bdc39ff"
+    }
+  ],
+  "vendored_reference": {
+    "repository": "github/awesome-copilot",
+    "commit": "797337f33f73e35d08d82f840e21c4b8c4932d88",
+    "upstream_path": "instructions/dotnet-wpf.instructions.md",
+    "project_path": ".agents/skills/premium-wpf/references/dotnet-wpf.instructions.md",
+    "license_path": ".agents/skills/premium-wpf/references/github-awesome-copilot-LICENSE"
+  },
+  "root_license_files": [
+    {
+      "path": "C:/Users/asadov/.codex/skills/.netwatch-licenses/dotnet-skills-LICENSE",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+    },
+    {
+      "path": "C:/Users/asadov/.codex/skills/.netwatch-licenses/obra-superpowers-LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    {
+      "path": "C:/Users/asadov/.codex/skills/.netwatch-licenses/trailofbits-skills-LICENSE",
+      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+    }
+  ],
+  "validation": {
+    "custom_skills": "Bundled skill-creator quick_validate.py; passed four custom skills (security clarification rechecked at final validation).",
+    "upstream": "76 entrypoints present, SHA-256 and support-file counts recorded.",
+    "forward_test": "Independent read-only synthetic Windows security/ETW design review; seven defect categories recognized. Two clarifications incorporated.",
+    "application_integration": "Not run. No application implementation authorized."
+  }
+}

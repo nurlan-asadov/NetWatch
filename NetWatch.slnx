@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NetWatch.App/NetWatch.App.csproj" />
+    <Project Path="src/NetWatch.Service/NetWatch.Service.csproj" />
+    <Project Path="src/NetWatch.Core/NetWatch.Core.csproj" />
+    <Project Path="src/NetWatch.Infrastructure/NetWatch.Infrastructure.csproj" />
+    <Project Path="src/NetWatch.Contracts/NetWatch.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NetWatch.UnitTests/NetWatch.UnitTests.csproj" />
+    <Project Path="tests/NetWatch.IntegrationTests/NetWatch.IntegrationTests.csproj" />
+    <Project Path="tests/NetWatch.SecurityTests/NetWatch.SecurityTests.csproj" />
+  </Folder>
+</Solution>
