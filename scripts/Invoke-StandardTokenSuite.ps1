@@ -11,6 +11,12 @@ try {
     }
 } finally { $identity.Dispose() }
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
+# Credentialed process creation inherits runneradmin's TEMP/TMP. Keep temporary
+# files inside the disposable checkout owned by this actual standard account.
+$testTemp = Join-Path $PWD '.tools/standard-temp'
+New-Item -ItemType Directory -Path $testTemp -Force | Out-Null
+$env:TEMP = $testTemp
+$env:TMP = $testTemp
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_CLI_HOME = Join-Path $PWD '.tools/standard-cli-home'
 $env:NUGET_PACKAGES = Join-Path $PWD '.tools/nuget'
